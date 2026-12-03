@@ -1,83 +1,63 @@
-# RayGret
-##
->Raygret is a small project based on the Ray Tracing in One Weekend.
->It adds features like settings a better project structure and other features.
+# Raygret
+> Raygret is a raytracing renderer made with the [ray tracing in a weekend](https://raytracing.github.io/books/RayTracingInOneWeekend.html) guide.
 
-# RayGret
-
->Raygret is a small project based on the  [*Ray Tracing in One Weekend*](https://raytracing.github.io/books/RayTracingInOneWeekend.html). guide.
-> Compared to [*Ray Tracing in One Weekend*](https://raytracing.github.io/books/RayTracingInOneWeekend.html) it adds features like settings and a more organize file structure.
-
+it has some extra features compared to [ray tracing a weekend](https://raytracing.github.io/books/RayTracingInOneWeekend.html) it adds other features like settings and a more organize file structure and faster functions.
 
 ## Requirements
+1. A cpp compiler.
+2. an image viewer to open the ppm files it returns the renderer.
+3. Git(optional), for downloading raygret.
 
-- Git
-- A C++ compiler with C++17 support
-- An image viewer that can open PPM files
+## How to install
 
-The project already includes the
-[nlohmann/json](https://github.com/nlohmann/json) header, so no additional
-JSON library installation is required.
-
-## Installation
-
-Clone the repository:
-
-```bash
+1. Clone the repo
+```
 git clone https://github.com/Franco-Senes/RayGret.git
-cd RayGret
+```
+2. Cd into the repo
+```
+cd Raygret
 ```
 
-## Build and run
-
-Create the build directory, compile the program, and render an image:
-
-```bash
+## Build the project
+you can use any cpp compiler but will be using the **GCC** compiler:
+### Create a build folder
+```
 mkdir -p build
-g++ -std=c++17 index.cpp -o build/RayGret && \
-build/RayGret > image.ppm
+```
+### Build the image
+```
+g++ -std=c++17 index.cpp -o build/RayGret && \ build/RayGret > image.ppm
 ```
 
-The rendered image is saved as `image.ppm`.
+The image will be saved as **image.ppm**.
 
-On macOS, open it with:
-
-```bash
+### Open the image
+```
 open image.ppm
 ```
 
-On Linux, use an image viewer such as:
-
-```bash
-xdg-open image.ppm
-```
-
 ## Settings
-
-The camera and render quality are configured in `settings.json`:
-
-```json
-"cam": {
-  "image_width": 400,
-  "samples_per_pixel": 10,
-  "max_depth": 5
+Settings like quality and camera positions and etc can be modify in the **settings.json** file.
+```
+{
+  "samples_per_pixel": 1, # number of samples per each pixel
+  "max_depth": 5, # maximum number of rays bouncing
+  "aspect_ratio": 1.0, # aspect ratio of the image
+  "image_width": 100, # image width how long is the image
+  "cam": {
+    "aspect_ratio": 1.7777777777777777, 
+    "image_width": 400, 
+    "samples_per_pixel": 10, 
+    "max_depth": 5,
+    "vfov": 20, # fov 
+    "lookfrom": [13, 2, 3], # cam pos
+    "lookat": [0, 0, 0], # where the camera looks at
+    "vup": [0, 1, 0], # camera up directionn
+    "defocus_angle": 0.6, # depth of field of the blur angle
+    "focus_dist": 10.0 # focus distance
+  }
 }
 ```
 
-- `image_width`: output image width in pixels.
-- `samples_per_pixel`: number of samples per pixel.
-- `max_depth`: maximum number of ray bounces.
-- `vfov`: vertical field of view.
-- `lookfrom`: camera position.
-- `lookat`: point the camera looks at.
-- `vup`: camera up direction.
-- `defocus_angle`: depth-of-field blur angle.
-- `focus_dist`: focus distance.
-
-Lower values render faster. Higher values produce a cleaner image but take
-longer to render.
-
-> RayGret is a customized and JSON-configurable version of the final scene
-> from *Ray Tracing in One Weekend*.
-
-Made by Francosenes.
+made by [senes.dev](senes.dev).
